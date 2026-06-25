@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_file_info/flutter_file_info.dart';
 import 'package:flutter_file_info/src/ios/enum/ios_file_attribute.dart';
-import 'package:flutter_file_info/src/macos/enum/macos_file_attribute.dart';
 
 class FileMetadata extends Equatable {
   /// The full path of the file.
@@ -31,17 +30,8 @@ class FileMetadata extends Equatable {
   /// The size of the file formatted as a human-readable string, e.g., '1.5 GB'.
   final String? fileSize;
 
-  /// The Windows file attributes represented as a numerical bitmask.
-  final int? dwFileAttributes;
-
-  /// The list of Windows file attributes.
-  final List<WindowsFileAttributes>? winAttributes;
-
   /// The list of Android file attributes.
   final List<AndroidFileAttributes>? androidAttributes;
-
-  /// The list of macOS file attributes.
-  final List<MacosFileAttribute>? macosAttributes;
 
   /// The list of iOS file attributes.
   final List<IosFileAttribute>? iosAttributes;
@@ -49,8 +39,6 @@ class FileMetadata extends Equatable {
   /// Represents the metadata of a file.
   ///
   /// This class contains information about the attributes of a file.
-  /// The [winAttributes] property is a list of [WindowsFileAttributes] that represents
-  /// the Windows-specific attributes of the file.
   /// The [androidAttributes] property is a list of [AndroidFileAttributes] that represents
   /// the Android-specific attributes of the file.
   const FileMetadata({
@@ -63,10 +51,7 @@ class FileMetadata extends Equatable {
     this.accessedTime,
     this.sizeBytes,
     this.fileSize,
-    this.dwFileAttributes,
-    this.winAttributes,
     this.androidAttributes,
-    this.macosAttributes,
     this.iosAttributes,
   });
 
@@ -82,10 +67,7 @@ class FileMetadata extends Equatable {
       'accessedTime: $accessedTime, '
       'sizeBytes: $sizeBytes, '
       'fileSize: $fileSize, '
-      'dwFileAttributes: $dwFileAttributes, '
-      'winAttributes: $winAttributes, '
       'androidAttributes: $androidAttributes, '
-      'macosAttributes: $macosAttributes, '
       'iosAttributes: $iosAttributes )';
 
   /// Creates a new [FileMetadata] object with updated values based on the provided parameters.
@@ -101,10 +83,7 @@ class FileMetadata extends Equatable {
     DateTime? accessedTime,
     int? sizeBytes,
     String? fileSize,
-    int? dwFileAttributes,
-    List<WindowsFileAttributes>? winAttributes,
     List<AndroidFileAttributes>? androidAttributes,
-    List<MacosFileAttribute>? macosAttributes,
     List<IosFileAttribute>? iosAttributes,
   }) {
     return FileMetadata(
@@ -117,10 +96,7 @@ class FileMetadata extends Equatable {
       accessedTime: accessedTime ?? this.accessedTime,
       sizeBytes: sizeBytes ?? this.sizeBytes,
       fileSize: fileSize ?? this.fileSize,
-      dwFileAttributes: dwFileAttributes ?? this.dwFileAttributes,
-      winAttributes: winAttributes ?? this.winAttributes,
       androidAttributes: androidAttributes ?? this.androidAttributes,
-      macosAttributes: macosAttributes ?? this.macosAttributes,
       iosAttributes: iosAttributes ?? this.iosAttributes,
     );
   }
@@ -137,10 +113,7 @@ class FileMetadata extends Equatable {
         accessedTime,
         sizeBytes,
         fileSize,
-        dwFileAttributes,
-        winAttributes,
         androidAttributes,
-        macosAttributes,
         iosAttributes,
       ];
 }

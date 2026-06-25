@@ -1,3 +1,7 @@
+This fork is purely to remove the Win32 and MacOS dependencies and code constructs
+
+---
+
 ![header][header_image_url]
 
 [![Flutter Windows Tests][ci_badge]][ci_badge_link]
